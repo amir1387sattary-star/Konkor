@@ -3,33 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#08080A">
-    <title>سیستم جامع گزارش‌دهی کنکور | نسخه پرمیوم</title>
+    <meta name="theme-color" content="#050508">
+    <meta name="description" content="سیستم جامع گزارش‌دهی کنکور - نسخه اختصاصی ستاری">
+    <title>سیستم گزارش‌دهی کنکور | نسخه اختصاصی</title>
     
-    <!-- فونت وزیرمتن -->
+    <!-- ==========================================
+         لود کردن فونت فارسی وزیرمتن
+         ========================================== -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     
-    <!-- کتابخانه ساخت تصویر -->
+    <!-- ==========================================
+         لود کردن کتابخانه تبدیل HTML به تصویر
+         ========================================== -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         /* ==========================================================================
-           ۱. متغیرهای سراسری و سیستم طراحی (Design System)
+           ۱. متغیرهای سراسری (Global Variables)
+           تعریف رنگ‌ها، فونت‌ها و اندازه‌های استاندارد برای کل برنامه
            ========================================================================== */
         :root {
-            /* پالت رنگی اصلی */
+            /* --- رنگ‌های پایه تم تاریک --- */
             --bg-base: #050508;
             --bg-surface: #0B0C10;
             --bg-panel: rgba(22, 24, 30, 0.65);
             --bg-input: #FFFFFF;
             
-            /* رنگ‌های تایپوگرافی */
+            /* --- رنگ‌های متن --- */
             --text-primary: #F8FAFC;
             --text-secondary: #A1A1AA;
             --text-inverse: #0F172A;
             --text-muted: #64748B;
             
-            /* رنگ‌های نئونی تاکیدی */
+            /* --- رنگ‌های نئونی (Accent Colors) --- */
             --accent-purple: #8B5CF6;
             --accent-pink: #EC4899;
             --accent-cyan: #06B6D4;
@@ -39,7 +45,7 @@
             --accent-red: #EF4444;
             --accent-green: #10B981;
 
-            /* رنگ پارت‌ها (Part Colors) */
+            /* --- رنگ اختصاصی پارت‌ها (۱ تا ۶) --- */
             --p-color-1: #8B5CF6;
             --p-color-2: #06B6D4;
             --p-color-3: #EC4899;
@@ -47,32 +53,34 @@
             --p-color-5: #F97316;
             --p-color-6: #3B82F6;
 
-            /* استایل‌های شیشه‌ای (Glassmorphism) */
+            /* --- استایل شیشه‌ای (Glassmorphism) --- */
             --glass-border: rgba(255, 255, 255, 0.08);
             --glass-border-hover: rgba(255, 255, 255, 0.15);
             --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8);
             --glass-blur: blur(24px) saturate(150%);
 
-            /* فواصل و گردی گوشه‌ها */
+            /* --- گردی گوشه‌ها --- */
             --radius-sm: 8px;
             --radius-md: 16px;
             --radius-lg: 24px;
             --radius-xl: 32px;
             --radius-full: 9999px;
             
-            /* انیمیشن‌ها */
+            /* --- تنظیمات انیمیشن --- */
             --transition-fast: 0.15s ease;
             --transition-normal: 0.3s ease;
             --transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             
-            /* فونت */
+            /* --- فونت اصلی --- */
             --font-main: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         /* ==========================================================================
-           ۲. ریست و تنظیمات پایه (Reset & Base)
+           ۲. ریست تنظیمات پیش‌فرض مرورگر (Reset & Base)
            ========================================================================== */
-        *, *::before, *::after {
+        *, 
+        *::before, 
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -99,24 +107,27 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* اسکرول‌بار سفارشی */
+        /* --- سفارشی‌سازی اسکرول‌بار --- */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
+        
         ::-webkit-scrollbar-track {
             background: var(--bg-base);
         }
+        
         ::-webkit-scrollbar-thumb {
             background: var(--accent-purple);
             border-radius: var(--radius-full);
         }
+        
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent-pink);
         }
 
         /* ==========================================================================
-           ۳. لایه‌های پس‌زمینه (Background Layers)
+           ۳. لایه‌های پس‌زمینه متحرک (Background Layers)
            ========================================================================== */
         #bg-canvas {
             position: fixed;
@@ -181,7 +192,7 @@
         }
 
         /* ==========================================================================
-           ۴. کانتینر اصلی و چیدمان (Layout)
+           ۴. کانتینر اصلی و چیدمان (Main Layout)
            ========================================================================== */
         .app-container {
             position: relative;
@@ -201,6 +212,7 @@
                 padding: 30px 20px;
                 align-items: start;
             }
+            
             .sticky-side {
                 position: sticky;
                 top: 30px;
@@ -284,7 +296,7 @@
             font-weight: 600;
         }
 
-        /* داشبورد زنده */
+        /* --- کارت‌های داشبورد --- */
         .live-dashboard {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -404,7 +416,6 @@
 
         input[type="number"] {
             text-align: center;
-            /* حذف فلش‌های پیش‌فرض مرورگر */
             -moz-appearance: textfield;
         }
 
@@ -420,7 +431,7 @@
             line-height: 1.6;
         }
 
-        /* اعتبارسنجی: حالت خطا */
+        /* --- انیمیشن خطا --- */
         input.error {
             border-color: var(--accent-red) !important;
             box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
@@ -492,7 +503,6 @@
             box-shadow: 0 4px 10px -2px var(--card-color);
         }
 
-        /* ورودی‌های آماری داخل پارت */
         .part-stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -642,7 +652,7 @@
         }
 
         /* ==========================================================================
-           ۱۱. کارت خروجی گزارش (Report Card - برای عکس)
+           ۱۱. کارت خروجی گزارش (Report Card Design)
            ========================================================================== */
         .report-wrapper {
             background: #0B0F19;
@@ -652,7 +662,6 @@
             box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9);
         }
 
-        /* این بخش دقیقاً به عکس تبدیل می‌شود */
         .report-card {
             background: #0B0F19;
             padding: 25px;
@@ -663,7 +672,7 @@
             font-family: var(--font-main);
         }
 
-        /* الگوی نقطه‌چین پس‌زمینه کارت */
+        /* --- الگوی پس‌زمینه کارت (نقطه‌چین) --- */
         .report-card::before {
             content: '';
             position: absolute;
@@ -673,7 +682,7 @@
             pointer-events: none;
         }
 
-        /* نور بالای کارت */
+        /* --- نور بالای کارت --- */
         .report-card::after {
             content: '';
             position: absolute;
@@ -687,6 +696,99 @@
             pointer-events: none;
         }
 
+        /* ==========================================================================
+           ۱۲. هدر رسمی گزارش (جایگزین شده با کد جدید)
+           ========================================================================== */
+        /* نوار افقی مشخصات در خروجی گزارش */
+        .rc-official-header {
+            display: flex;
+            direction: rtl;
+            align-items: center;
+            justify-content: space-around;
+            gap: 12px;
+            padding: 11px 16px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            background: linear-gradient(
+                110deg,
+                rgba(139, 92, 246, 0.16),
+                rgba(6, 182, 212, 0.09)
+            );
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .rc-person {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .rc-avatar {
+            font-size: 17px;
+            padding: 0;
+            background: transparent;
+        }
+
+        .rc-info {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .rc-role {
+            font-size: 10px;
+            color: #A5B4FC;
+            font-weight: 700;
+        }
+
+        .rc-name {
+            font-size: 12px;
+            font-weight: 900;
+            color: #FFFFFF;
+        }
+
+        .rc-logo-center {
+            width: 1px;
+            height: 24px;
+            background: rgba(255,255,255,0.2);
+            font-size: 0;
+            opacity: 1;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .rc-official-header {
+                flex-direction: row;
+                gap: 8px;
+                padding: 10px 8px;
+            }
+
+            .rc-person {
+                gap: 4px;
+            }
+
+            .rc-info {
+                gap: 4px;
+            }
+
+            .rc-role {
+                font-size: 9px;
+            }
+
+            .rc-name {
+                font-size: 11px;
+            }
+        }
+
+        /* ==========================================================================
+           ۱۳. هدر کارت (تاریخ)
+           ========================================================================== */
         .rc-header {
             background: linear-gradient(135deg, #6366F1, #8B5CF6, #EC4899);
             padding: 18px 20px;
@@ -719,7 +821,9 @@
             color: #FFF;
         }
 
-        /* حلقه‌های آماری SVG */
+        /* ==========================================================================
+           ۱۴. حلقه‌های آماری (Rings) - ارتقا یافته
+           ========================================================================== */
         .rc-rings {
             display: flex;
             justify-content: space-around;
@@ -730,6 +834,7 @@
             margin-bottom: 20px;
             position: relative;
             z-index: 2;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
         }
 
         .rc-ring-item {
@@ -752,6 +857,7 @@
             width: 100%;
             height: 100%;
             transform: rotate(-90deg);
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.8));
         }
 
         .rc-ring-svg circle {
@@ -761,7 +867,7 @@
         }
 
         .rc-ring-bg {
-            stroke: rgba(255, 255, 255, 0.08);
+            stroke: rgba(255, 255, 255, 0.05);
         }
 
         .rc-ring-val {
@@ -770,6 +876,7 @@
             font-weight: 900;
             color: #FFF;
             text-shadow: 0 0 15px currentColor;
+            z-index: 2;
         }
 
         .rc-ring-lbl {
@@ -778,7 +885,143 @@
             font-weight: 700;
         }
 
-        /* لیست پارت‌ها در کارت خروجی */
+        /* ==========================================================================
+           ۱۵. بخش نمودار (Chart Section) - ارتقا یافته و بسیار قوی
+           ========================================================================== */
+        .rc-chart-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .rc-chart-header {
+            font-size: 13px;
+            color: #E2E8F0;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .rc-chart-body {
+            display: flex;
+            height: 160px;
+            position: relative;
+            padding-bottom: 25px;
+            padding-right: 30px;
+        }
+
+        /* --- محور Y --- */
+        .rc-chart-y-axis {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 25px;
+            width: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-left: 5px;
+            z-index: 3;
+        }
+
+        .rc-chart-y-label {
+            font-size: 9px;
+            color: #64748B;
+            font-weight: 700;
+            transform: translateY(-50%);
+            background: #0B0F19;
+            padding: 2px 0;
+        }
+
+        /* --- خطوط راهنمای افقی --- */
+        .rc-chart-grid {
+            position: absolute;
+            right: 30px;
+            top: 0;
+            bottom: 25px;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rc-chart-grid-line {
+            width: 100%;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- میله‌ها (Bars) --- */
+        .rc-chart-bars {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+            padding-right: 30px;
+        }
+
+        .rc-bar-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .rc-bar-value {
+            font-size: 11px;
+            font-weight: 900;
+            color: #FFF;
+            margin-bottom: 5px;
+            text-shadow: 0 0 8px rgba(0,0,0,1);
+            z-index: 3;
+        }
+
+        .rc-bar {
+            width: 100%;
+            max-width: 28px;
+            border-radius: 6px 6px 0 0;
+            min-height: 4px;
+            position: relative;
+            transition: height 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        /* --- نام دروس --- */
+        .rc-bar-label {
+            position: absolute;
+            bottom: -24px;
+            font-size: 9px;
+            color: #CBD5E1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 45px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           ۱۶. لیست پارت‌ها در کارت خروجی
+           ========================================================================== */
         .rc-list {
             position: relative;
             z-index: 2;
@@ -794,6 +1037,7 @@
             padding: 14px 16px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         .rc-item::before {
@@ -835,6 +1079,7 @@
             align-items: center;
             font-size: 11px;
             font-weight: 900;
+            box-shadow: 0 2px 8px var(--rc-color);
         }
 
         .rc-topic {
@@ -867,7 +1112,9 @@
             font-weight: 900;
         }
 
-        /* بخش خواب و یادداشت در کارت */
+        /* ==========================================================================
+           ۱۷. بخش خواب، انرژی و یادداشت (Extra Info)
+           ========================================================================== */
         .rc-extra {
             margin-top: 20px;
             background: rgba(255, 255, 255, 0.03);
@@ -910,7 +1157,6 @@
             z-index: 2;
         }
 
-        /* حالت خالی */
         .rc-empty {
             text-align: center;
             color: #64748B;
@@ -922,7 +1168,7 @@
         }
 
         /* ==========================================================================
-           ۱۲. مودال‌ها و پیام‌های سیستم (Modals & Toasts)
+           ۱۸. مودال‌ها و پیام‌های سیستم (Modals & Toasts)
            ========================================================================== */
         .modal {
             position: fixed;
@@ -1027,7 +1273,7 @@
         .toast.error { border-color: var(--accent-red); }
 
         /* ==========================================================================
-           ۱۳. انیمیشن‌های بارگذاری (Loading Spinners)
+           ۱۹. انیمیشن‌های لودینگ (Spinners)
            ========================================================================== */
         .spinner {
             width: 20px;
@@ -1044,21 +1290,25 @@
         }
 
         /* ==========================================================================
-           ۱۴. تنظیمات ریسپانسیو (Media Queries)
+           ۲۰. تنظیمات ریسپانسیو (Media Queries)
            ========================================================================== */
         @media (max-width: 600px) {
             .input-grid-3 {
                 grid-template-columns: 1fr 1fr;
             }
+            
             .part-stats-grid {
                 grid-template-columns: 1fr 1fr;
             }
+            
             .part-stats-grid .stat-input-wrapper:last-child {
                 grid-column: span 2;
             }
+            
             .live-dashboard {
                 grid-template-columns: 1fr 1fr;
             }
+            
             .live-dashboard .dash-item:last-child {
                 grid-column: span 2;
             }
@@ -1068,12 +1318,15 @@
             .input-grid-3 {
                 grid-template-columns: 1fr;
             }
+            
             .part-stats-grid {
                 grid-template-columns: 1fr;
             }
+            
             .part-stats-grid .stat-input-wrapper:last-child {
                 grid-column: span 1;
             }
+            
             .mood-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -1083,9 +1336,10 @@
 <body>
 
     <!-- ==========================================================================
-         لایه‌های پس‌زمینه
+         المان‌های پس‌زمینه
          ========================================================================== -->
     <canvas id="bg-canvas"></canvas>
+    
     <div class="ambient-orbs">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -1100,7 +1354,7 @@
         <!-- ستون فرم‌ها و داشبورد -->
         <main class="main-form-area">
             
-            <!-- هدر -->
+            <!-- هدر سایت -->
             <div class="header">
                 <div class="brand">
                     <div class="brand-icon">🚀</div>
@@ -1111,7 +1365,7 @@
                 </div>
             </div>
 
-            <!-- داشبورد زنده -->
+            <!-- داشبورد زنده (بالای فرم) -->
             <div class="live-dashboard">
                 <div class="dash-item">
                     <div class="dash-label">⏱ مجموع زمان</div>
@@ -1130,7 +1384,7 @@
             <!-- پنل شیشه‌ای اصلی (فرم‌ها) -->
             <div class="glass-panel">
                 
-                <!-- مشخصات کلی روز -->
+                <!-- بخش تاریخ و خواب -->
                 <div class="section-title">مشخصات روز</div>
                 <div class="input-grid-3">
                     <div class="input-group">
@@ -1147,30 +1401,34 @@
                     </div>
                 </div>
 
-                <!-- وضعیت انرژی -->
+                <!-- بخش انرژی -->
                 <div class="section-title">وضعیت امروز</div>
                 <div class="mood-grid">
                     <button type="button" class="mood-btn" data-mood="عالی">
-                        <span class="emoji">🤩</span><span class="label">عالی</span>
+                        <span class="emoji">🤩</span>
+                        <span class="label">عالی</span>
                     </button>
                     <button type="button" class="mood-btn active" data-mood="خوب">
-                        <span class="emoji">🙂</span><span class="label">خوب</span>
+                        <span class="emoji">🙂</span>
+                        <span class="label">خوب</span>
                     </button>
                     <button type="button" class="mood-btn" data-mood="معمولی">
-                        <span class="emoji">😐</span><span class="label">معمولی</span>
+                        <span class="emoji">😐</span>
+                        <span class="label">معمولی</span>
                     </button>
                     <button type="button" class="mood-btn" data-mood="خسته">
-                        <span class="emoji">😫</span><span class="label">خسته</span>
+                        <span class="emoji">😫</span>
+                        <span class="label">خسته</span>
                     </button>
                 </div>
 
-                <!-- پارت‌های مطالعه -->
+                <!-- بخش پارت‌ها -->
                 <div class="section-title">پارت‌های مطالعه</div>
                 <div id="parts-container">
-                    <!-- توسط جاوااسکریپت پر می‌شود -->
+                    <!-- این بخش توسط جاوااسکریپت پر می‌شود -->
                 </div>
 
-                <!-- یادداشت -->
+                <!-- بخش یادداشت -->
                 <div class="section-title" style="margin-top: 20px;">یادداشت روزانه</div>
                 <div class="input-group" style="margin-bottom: 20px;">
                     <textarea id="in-notes" rows="3" placeholder="نکات مهم، مشکلات یا احساسات امروز..."></textarea>
@@ -1190,7 +1448,7 @@
             </div>
         </main>
 
-        <!-- ستون پیش‌نمایش -->
+        <!-- ستون پیش‌نمایش (سمت چپ در دسکتاپ) -->
         <aside class="sticky-side">
             <div class="section-title" style="margin-bottom: 10px;">پیش‌نمایش زنده</div>
             <div class="report-wrapper">
@@ -1199,7 +1457,6 @@
                 </div>
             </div>
         </aside>
-
     </div>
 
     <!-- ==========================================================================
@@ -1218,40 +1475,57 @@
         </div>
     </div>
 
-    <!-- ==========================================================================
-         کانتینر پیام‌های سیستم (Toast)
-         ========================================================================== -->
+    <!-- کانتینر پیام‌های سیستم (Toast) -->
     <div class="toast-container" id="toast-container"></div>
 
     <!-- ==========================================================================
-         اسکریپت‌های برنامه (JavaScript / OOP Architecture)
+         اسکریپت‌های برنامه (JavaScript)
          ========================================================================== -->
     <script>
         /**
          * =====================================================================
-         * بخش ۱: ابزارهای کمکی (Utilities)
+         * بخش ۱: کلاس ابزارهای کمکی (Utils Class)
+         * این کلاس شامل متدهای استاتیک است که در سراسر برنامه استفاده می‌شوند
+         * و به عنوان توابع کمکی برای فرمت‌دهی و تبدیل داده‌ها عمل می‌کنند.
          * =====================================================================
          */
-        const Utils = {
-            // تبدیل اعداد انگلیسی به فارسی
-            toPersianDigits: function(num) {
-                if (num === null || num === undefined || num === '') return '۰';
+        class Utils {
+            /**
+             * تبدیل اعداد انگلیسی به فارسی
+             * این متد برای نمایش اعداد به کاربر در رابط کاربری استفاده می‌شود
+             * @param {string|number} num - عدد ورودی
+             * @returns {string} - عدد به صورت رشته با کاراکترهای فارسی
+             */
+            static toPersianDigits(num) {
+                if (num === null || num === undefined || num === '') {
+                    return '۰';
+                }
                 const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
                 return num.toString().replace(/\d/g, x => farsiDigits[x]);
-            },
+            }
 
-            // تبدیل اعداد فارسی به انگلیسی (برای ذخیره‌سازی)
-            toEnglishDigits: function(str) {
+            /**
+             * تبدیل اعداد فارسی به انگلیسی
+             * این متد برای ذخیره‌سازی در دیتابیس محلی (LocalStorage) استفاده می‌شود
+             * تا محاسبات ریاضی به درستی انجام شوند.
+             * @param {string} str - رشته حاوی اعداد فارسی
+             * @returns {string} - رشته با اعداد انگلیسی
+             */
+            static toEnglishDigits(str) {
                 if (!str) return '';
                 const persianNumbers = [/۰/g, /۱/g, /۲/g, /۳/g, /۴/g, /۵/g, /۶/g, /۷/g, /۸/g, /۹/g];
                 for (let i = 0; i < 10; i++) {
                     str = str.replace(persianNumbers[i], i);
                 }
                 return str;
-            },
+            }
 
-            // تبدیل دقیقه به ساعت و دقیقه
-            formatTime: function(minutes) {
+            /**
+             * فرمت کردن زمان (تبدیل دقیقه به ساعت:دقیقه)
+             * @param {number} minutes - تعداد دقیقه
+             * @returns {string} - زمان فرمت شده با اعداد فارسی
+             */
+            static formatTime(minutes) {
                 const m = parseInt(minutes) || 0;
                 if (m >= 60) {
                     const h = Math.floor(m / 60);
@@ -1259,20 +1533,28 @@
                     return `${Utils.toPersianDigits(h)}:${Utils.toPersianDigits(rem.toString().padStart(2, '0'))}`;
                 }
                 return `${Utils.toPersianDigits(m)}د`;
-            },
+            }
 
-            // گرفتن تاریخ امروز به شمسی
-            getToday: function() {
+            /**
+             * دریافت تاریخ امروز به صورت شمسی
+             * از API داخلی مرورگر برای دریافت تاریخ شمسی استفاده می‌کند
+             * @returns {string} - تاریخ امروز
+             */
+            static getToday() {
                 try {
                     return new Date().toLocaleDateString('fa-IR');
                 } catch (e) {
-                    const d = new Date();
-                    return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+                    return '';
                 }
-            },
+            }
 
-            // نمایش پیام (Toast)
-            showToast: function(message, type = 'success') {
+            /**
+             * نمایش پیام سیستم (Toast)
+             * این متد یک المان به صفحه اضافه می‌کند و پس از ۳ ثانیه آن را حذف می‌کند
+             * @param {string} message - متن پیام
+             * @param {string} type - نوع پیام (success یا error)
+             */
+            static showToast(message, type = 'success') {
                 const container = document.getElementById('toast-container');
                 const toast = document.createElement('div');
                 toast.className = `toast ${type}`;
@@ -1282,28 +1564,24 @@
                 `;
                 container.appendChild(toast);
                 
-                // انیمیشن ورود
-                setTimeout(() => toast.classList.add('show'), 10);
+                // تاخیر کوتاه برای اجرای انیمیشن ورود
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
 
-                // حذف خودکار
+                // حذف خودکار پس از ۳ ثانیه
                 setTimeout(() => {
                     toast.classList.remove('show');
                     setTimeout(() => toast.remove(), 300);
                 }, 3000);
-            },
-
-            // محدود کردن مقدار عددی (Validation)
-            clampNumber: function(value, min, max) {
-                let num = parseInt(Utils.toEnglishDigits(value)) || 0;
-                if (num < min) num = min;
-                if (num > max) num = max;
-                return num;
             }
-        };
+        }
 
         /**
          * =====================================================================
-         * بخش ۲: سیستم پس‌زمینه متحرک (Particle Engine)
+         * بخش ۲: کلاس موتور ذرات پس‌زمینه (ParticleEngine)
+         * این کلاس مسئول رسم ذرات متحرک روی بوم (Canvas) است تا
+         * یک پس‌زمینه پویا و زیبا برای برنامه ایجاد کند.
          * =====================================================================
          */
         class ParticleEngine {
@@ -1311,11 +1589,7 @@
                 this.canvas = document.getElementById(canvasId);
                 this.ctx = this.canvas.getContext('2d');
                 this.particles = [];
-                this.count = 50;
                 this.colors = ['#8B5CF6', '#EC4899', '#06B6D4'];
-                this.maxDistance = 120;
-                this.mouse = { x: null, y: null, radius: 100 };
-
                 this.init();
                 this.animate();
             }
@@ -1324,20 +1598,18 @@
                 this.resize();
                 window.addEventListener('resize', () => this.resize());
                 
-                for (let i = 0; i < this.count; i++) {
-                    this.particles.push(this.createParticle());
+                // ساخت ۴۰ ذره با ویژگی‌های تصادفی
+                for (let i = 0; i < 40; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        vx: (Math.random() - 0.5) * 0.5,
+                        vy: (Math.random() - 0.5) * 0.5,
+                        radius: Math.random() * 2 + 1,
+                        color: this.colors[Math.floor(Math.random() * 3)],
+                        alpha: Math.random() * 0.5 + 0.1
+                    });
                 }
-
-                // ردیابی موس برای افکت تعاملی (در دسکتاپ)
-                window.addEventListener('mousemove', (e) => {
-                    this.mouse.x = e.x;
-                    this.mouse.y = e.y;
-                });
-
-                window.addEventListener('mouseout', () => {
-                    this.mouse.x = null;
-                    this.mouse.y = null;
-                });
             }
 
             resize() {
@@ -1345,29 +1617,17 @@
                 this.canvas.height = window.innerHeight;
             }
 
-            createParticle() {
-                return {
-                    x: Math.random() * this.canvas.width,
-                    y: Math.random() * this.canvas.height,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: (Math.random() - 0.5) * 0.5,
-                    radius: Math.random() * 2 + 1,
-                    color: this.colors[Math.floor(Math.random() * this.colors.length)],
-                    alpha: Math.random() * 0.5 + 0.1
-                };
-            }
-
             animate() {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
+                
                 for (let i = 0; i < this.particles.length; i++) {
                     let p = this.particles[i];
                     
-                    // حرکت
+                    // به‌روزرسانی موقعیت
                     p.x += p.vx;
                     p.y += p.vy;
 
-                    // برخورد با لبه‌ها
+                    // برخورد با لبه‌ها (بازگشت)
                     if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
                     if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
 
@@ -1378,25 +1638,24 @@
                     this.ctx.globalAlpha = p.alpha;
                     this.ctx.fill();
 
-                    // رسم خطوط اتصال
+                    // رسم خطوط اتصال بین ذرات نزدیک
                     for (let j = i + 1; j < this.particles.length; j++) {
                         let p2 = this.particles[j];
                         let dx = p.x - p2.x;
                         let dy = p.y - p2.y;
                         let dist = Math.sqrt(dx * dx + dy * dy);
 
-                        if (dist < this.maxDistance) {
+                        if (dist < 120) {
                             this.ctx.beginPath();
                             this.ctx.moveTo(p.x, p.y);
                             this.ctx.lineTo(p2.x, p2.y);
                             this.ctx.strokeStyle = p.color;
-                            this.ctx.globalAlpha = (1 - dist / this.maxDistance) * 0.15;
+                            this.ctx.globalAlpha = (1 - dist / 120) * 0.15;
                             this.ctx.lineWidth = 1;
                             this.ctx.stroke();
                         }
                     }
                 }
-
                 this.ctx.globalAlpha = 1;
                 requestAnimationFrame(() => this.animate());
             }
@@ -1404,12 +1663,14 @@
 
         /**
          * =====================================================================
-         * بخش ۳: مدیریت داده‌ها و حافظه (Data Store)
+         * بخش ۳: کلاس مدیریت داده‌ها (DataStore)
+         * این کلاس مسئول ذخیره‌سازی و بازیابی اطلاعات فرم در حافظه
+         * مرورگر (LocalStorage) است تا اطلاعات با رفرش صفحه از بین نرود.
          * =====================================================================
          */
         class DataStore {
             constructor() {
-                this.STORAGE_KEY = 'konkur_premium_report_v1';
+                this.KEY = 'konkur_final_v3';
                 this.state = this.getInitialState();
                 this.load();
             }
@@ -1428,34 +1689,26 @@
             }
 
             load() {
-                const saved = localStorage.getItem(this.STORAGE_KEY);
+                const saved = localStorage.getItem(this.KEY);
                 if (saved) {
                     try {
                         const parsed = JSON.parse(saved);
-                        // بررسی صحت ساختار داده‌ها برای جلوگیری از کرش
+                        // بررسی صحت ساختار داده‌ها
                         if (parsed.parts && Array.isArray(parsed.parts) && parsed.parts.length === 6) {
                             this.state = parsed;
-                        } else {
-                            console.warn('Data structure mismatch. Resetting parts.');
-                            this.state = { ...parsed, parts: this.getInitialState().parts };
                         }
                     } catch (e) {
-                        console.error('Error parsing saved data:', e);
+                        console.error('Error parsing data:', e);
                     }
                 }
             }
 
             save() {
                 try {
-                    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+                    localStorage.setItem(this.KEY, JSON.stringify(this.state));
                 } catch (e) {
-                    console.error('Failed to save to localStorage', e);
+                    console.error('Error saving data:', e);
                 }
-            }
-
-            update(key, value) {
-                this.state[key] = value;
-                this.save();
             }
 
             updatePart(index, field, value) {
@@ -1466,63 +1719,72 @@
             }
 
             clear() {
-                localStorage.removeItem(this.STORAGE_KEY);
+                localStorage.removeItem(this.KEY);
                 this.state = this.getInitialState();
-                this.save();
             }
         }
 
         /**
          * =====================================================================
-         * بخش ۴: مدیریت رابط کاربری (UI Manager)
+         * بخش ۴: کلاس مدیریت رابط کاربری (UIManager)
+         * این کلاس بزرگ‌ترین بخش برنامه است و وظایف زیر را بر عهده دارد:
+         * - ساخت فرم‌ها به صورت داینامیک
+         * - مدیریت رویدادها (کلیک، تایپ)
+         * - محاسبه و رندر نمودار
+         * - ساخت کارت خروجی (Report Card)
+         * - تبدیل کارت به تصویر (Export Image)
          * =====================================================================
          */
         class UIManager {
             constructor(store) {
                 this.store = store;
-                this.partColors = ['#8B5CF6', '#06B6D4', '#EC4899', '#84CC16', '#F97316', '#3B82F6'];
+                this.colors = [
+                    '#8B5CF6', '#06B6D4', '#EC4899', 
+                    '#84CC16', '#F97316', '#3B82F6'
+                ];
                 
-                this.elements = {
+                // کش کردن المان‌های DOM برای دسترسی سریع‌تر
+                this.el = {
                     date: document.getElementById('in-date'),
                     sleep: document.getElementById('in-sleep'),
                     wake: document.getElementById('in-wake'),
                     notes: document.getElementById('in-notes'),
-                    partsContainer: document.getElementById('parts-container'),
-                    reportCard: document.getElementById('report-card'),
+                    parts: document.getElementById('parts-container'),
+                    report: document.getElementById('report-card'),
                     dashTime: document.getElementById('dash-time'),
                     dashTests: document.getElementById('dash-tests'),
                     dashAvg: document.getElementById('dash-avg'),
-                    btnGenerate: document.getElementById('btn-generate'),
+                    btnGen: document.getElementById('btn-generate'),
                     btnGenIcon: document.getElementById('btn-gen-icon'),
                     btnGenText: document.getElementById('btn-gen-text'),
-                    btnCopy: document.getElementById('btn-copy'),
-                    btnClear: document.getElementById('btn-clear'),
                     modal: document.getElementById('image-modal'),
-                    outImage: document.getElementById('out-image'),
-                    btnCloseModal: document.getElementById('btn-close-modal')
+                    outImg: document.getElementById('out-image'),
+                    btnClose: document.getElementById('btn-close-modal')
                 };
-
+                
                 this.buildForm();
                 this.bindEvents();
-                this.syncFromState();
+                this.sync();
                 this.render();
             }
 
+            /**
+             * ساخت فرم‌های ۶ پارت به صورت داینامیک
+             */
             buildForm() {
-                this.elements.partsContainer.innerHTML = '';
-                
+                this.el.parts.innerHTML = '';
                 for (let i = 0; i < 6; i++) {
-                    const color = this.partColors[i];
+                    const color = this.colors[i];
                     const p = this.store.state.parts[i];
                     
-                    const cardHTML = `
+                    const html = `
                         <div class="part-card" style="--card-color: ${color}" data-index="${i}">
                             <div class="part-header">
                                 <span class="part-badge">پارت ${Utils.toPersianDigits(i + 1)}</span>
                             </div>
                             <div class="input-grid-2">
                                 <div class="input-group">
-                                    <input type="text" class="p-subject" placeholder="نام درس (مثلاً: ریاضی)" value="${p.subject}">
+                                    <input type="text" class="p-subject" placeholder="نام درس" value="${p.subject}">
                                 </div>
                                 <div class="input-group">
                                     <input type="text" class="p-topic" placeholder="مبحث" value="${p.topic}">
@@ -1544,105 +1806,99 @@
                             </div>
                         </div>
                     `;
-                    this.elements.partsContainer.insertAdjacentHTML('beforeend', cardHTML);
+                    this.el.parts.insertAdjacentHTML('beforeend', html);
                 }
             }
 
+            /**
+             * اتصال رویدادهای مختلف به المان‌های صفحه
+             */
             bindEvents() {
-                // ورودی‌های اصلی
-                const bindInput = (el, key) => {
-                    if (el) {
-                        el.addEventListener('input', (e) => {
-                            this.store.update(key, e.target.value);
-                            this.render();
-                        });
-                    }
-                };
-
-                bindInput(this.elements.date, 'date');
-                bindInput(this.elements.sleep, 'sleep');
-                bindInput(this.elements.wake, 'wake');
-                bindInput(this.elements.notes, 'notes');
-
-                // انتخاب وضعیت (Mood)
-                document.querySelectorAll('.mood-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
-                        e.currentTarget.classList.add('active');
-                        this.store.update('mood', e.currentTarget.dataset.mood);
+                // رویدادهای ورودی‌های اصلی
+                ['date', 'sleep', 'wake', 'notes'].forEach(key => {
+                    this.el[key].addEventListener('input', (e) => {
+                        this.store.state[key] = e.target.value;
+                        this.store.save();
                         this.render();
                     });
                 });
 
-                // ورودی‌های پارت‌ها (Event Delegation)
-                this.elements.partsContainer.addEventListener('input', (e) => {
-                    const target = e.target;
-                    if (!target.matches('input')) return;
+                // رویداد دکمه‌های وضعیت
+                document.querySelectorAll('.mood-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        this.store.state.mood = e.currentTarget.dataset.mood;
+                        this.store.save();
+                        this.render();
+                    });
+                });
 
-                    const card = target.closest('.part-card');
+                // رویداد ورودی‌های پارت‌ها
+                this.el.parts.addEventListener('input', (e) => {
+                    if (!e.target.matches('input')) return;
+                    
+                    const card = e.target.closest('.part-card');
                     const index = parseInt(card.dataset.index);
                     
                     let field = '';
-                    let max = null;
+                    if (e.target.classList.contains('p-subject')) field = 'subject';
+                    else if (e.target.classList.contains('p-topic')) field = 'topic';
+                    else if (e.target.classList.contains('p-minutes')) field = 'minutes';
+                    else if (e.target.classList.contains('p-tests')) field = 'tests';
+                    else if (e.target.classList.contains('p-percent')) field = 'percent';
 
-                    if (target.classList.contains('p-subject')) field = 'subject';
-                    else if (target.classList.contains('p-topic')) field = 'topic';
-                    else if (target.classList.contains('p-minutes')) { field = 'minutes'; max = 1440; }
-                    else if (target.classList.contains('p-tests')) { field = 'tests'; max = 1000; }
-                    else if (target.classList.contains('p-percent')) { field = 'percent'; max = 100; }
-
-                    if (field) {
-                        let val = target.value;
-                        // اعتبارسنجی درصد
-                        if (field === 'percent' && parseInt(val) > 100) {
-                            target.classList.add('error');
-                            val = '100';
-                            target.value = val;
-                            setTimeout(() => target.classList.remove('error'), 500);
-                        } else if (max !== null && parseInt(val) > max) {
-                            target.classList.add('error');
-                            val = max.toString();
-                            target.value = val;
-                            setTimeout(() => target.classList.remove('error'), 500);
-                        } else if (parseInt(val) < 0) {
-                            target.classList.add('error');
-                            val = '0';
-                            target.value = val;
-                            setTimeout(() => target.classList.remove('error'), 500);
-                        }
-
-                        this.store.updatePart(index, field, Utils.toEnglishDigits(val));
-                        this.render();
+                    let val = e.target.value;
+                    
+                    // اعتبارسنجی مقادیر
+                    if (field === 'percent' && parseInt(val) > 100) {
+                        val = '100';
+                        e.target.classList.add('error');
+                        setTimeout(() => e.target.classList.remove('error'), 500);
+                    } else if (parseInt(val) < 0) {
+                        val = '0';
+                        e.target.classList.add('error');
+                        setTimeout(() => e.target.classList.remove('error'), 500);
                     }
+
+                    e.target.value = val;
+                    this.store.updatePart(index, field, Utils.toEnglishDigits(val));
+                    this.render();
                 });
 
-                // دکمه‌ها
-                this.elements.btnGenerate.addEventListener('click', () => this.handleGenerateImage());
-                this.elements.btnCopy.addEventListener('click', () => this.handleCopyText());
-                this.elements.btnClear.addEventListener('click', () => this.handleClear());
-                this.elements.btnCloseModal.addEventListener('click', () => {
-                    this.elements.modal.classList.remove('active');
+                // دکمه‌های عملیات
+                this.el.btnGen.addEventListener('click', () => this.generateImage());
+                document.getElementById('btn-copy').addEventListener('click', () => this.copyText());
+                document.getElementById('btn-clear').addEventListener('click', () => this.clearData());
+                this.el.btnClose.addEventListener('click', () => this.el.modal.classList.remove('active'));
+            }
+
+            /**
+             * همگام‌سازی مقادیر فرم با وضعیت ذخیره‌شده
+             */
+            sync() {
+                this.el.date.value = this.store.state.date;
+                this.el.sleep.value = this.store.state.sleep;
+                this.el.wake.value = this.store.state.wake;
+                this.el.notes.value = this.store.state.notes;
+                
+                document.querySelectorAll('.mood-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.mood === this.store.state.mood);
                 });
             }
 
-            syncFromState() {
-                const s = this.store.state;
-                this.elements.date.value = s.date;
-                this.elements.sleep.value = s.sleep;
-                this.elements.wake.value = s.wake;
-                this.elements.notes.value = s.notes;
-
-                document.querySelectorAll('.mood-btn').forEach(btn => {
-                    if (btn.dataset.mood === s.mood) btn.classList.add('active');
-                    else btn.classList.remove('active');
-                });
-            }
-
-            createRingSVG(percent, color, valueText, labelText) {
+            /**
+             * ساخت حلقه آماری به صورت SVG
+             * @param {number} percent - درصد پر شدن حلقه (۰ تا ۱۰۰)
+             * @param {string} color - رنگ حلقه
+             * @param {string} valueText - متنی که وسط حلقه نمایش داده می‌شود
+             * @param {string} labelText - متن زیر حلقه
+             */
+            createRing(percent, color, valueText, labelText) {
                 const p = Math.max(0, Math.min(100, percent));
                 const radius = 30;
                 const circumference = 2 * Math.PI * radius;
-                const strokeDashoffset = circumference - (p / 100) * circumference;
+                const offset = circumference - (p / 100) * circumference;
                 
                 return `
                     <div class="rc-ring-item">
@@ -1651,8 +1907,8 @@
                                 <circle class="rc-ring-bg" cx="42.5" cy="42.5" r="${radius}"></circle>
                                 <circle cx="42.5" cy="42.5" r="${radius}" stroke="${color}" 
                                         stroke-dasharray="${circumference}" 
-                                        stroke-dashoffset="${strokeDashoffset}"
-                                        style="filter: drop-shadow(0 0 6px ${color});">
+                                        stroke-dashoffset="${offset}"
+                                        style="filter: drop-shadow(0 0 8px ${color});">
                                 </circle>
                             </svg>
                             <div class="rc-ring-val" style="color: ${color}">${valueText}</div>
@@ -1662,173 +1918,304 @@
                 `;
             }
 
+            /**
+             * رندر نمودار میله‌ای بسیار حرفه‌ای
+             * این متد یک نمودار با محور Y، خطوط راهنما و میله‌های گرادیانتی می‌سازد
+             * @param {Array} parts - آرایه‌ای از اطلاعات پارت‌ها
+             * @returns {string} - کد HTML نمودار
+             */
+            renderChart(parts) {
+                // پیدا کردن بیشترین تعداد تست برای مقیاس‌بندی
+                let maxTests = 0;
+                parts.forEach(p => {
+                    const t = parseInt(p.tests) || 0;
+                    if (t > maxTests) maxTests = t;
+                });
+
+                if (maxTests === 0) return '';
+
+                const yAxisMax = Math.ceil(maxTests / 10) * 10;
+                const yAxisMid = Math.round(yAxisMax / 2);
+
+                let barsHTML = '';
+                
+                parts.forEach((p, i) => {
+                    const t = parseInt(p.tests) || 0;
+                    if (t === 0 && !p.subject) return; 
+                    
+                    const heightPercent = Math.max(2, (t / yAxisMax) * 100);
+                    
+                    const rawLabel = p.subject ? p.subject.trim() : `پارت ${Utils.toPersianDigits(i + 1)}`;
+                    const label = rawLabel.length > 8 ? rawLabel.substring(0, 8) + '..' : rawLabel;
+                    
+                    const color = this.colors[i];
+                    
+                    barsHTML += `
+                        <div class="rc-bar-col">
+                            <div class="rc-bar-value">${Utils.toPersianDigits(t)}</div>
+                            <div class="rc-bar" style="
+                                height: ${heightPercent}%; 
+                                background: linear-gradient(to top, ${color}22, ${color}EE);
+                                border-top: 2px solid ${color};
+                                box-shadow: 0 0 20px ${color}88;
+                            "></div>
+                            <div class="rc-bar-label" title="${rawLabel}">${label}</div>
+                        </div>
+                    `;
+                });
+
+                return `
+                    <div class="rc-chart-container">
+                        <div class="rc-chart-header">
+                            <span>📊</span>
+                            <span>نمودار تحلیل تعداد تست‌ها</span>
+                        </div>
+                        <div class="rc-chart-body">
+                            <div class="rc-chart-y-axis">
+                                <span class="rc-chart-y-label">${Utils.toPersianDigits(yAxisMax)}</span>
+                                <span class="rc-chart-y-label">${Utils.toPersianDigits(yAxisMid)}</span>
+                                <span class="rc-chart-y-label">۰</span>
+                            </div>
+                            
+                            <div class="rc-chart-grid">
+                                <div class="rc-chart-grid-line"></div>
+                                <div class="rc-chart-grid-line"></div>
+                                <div class="rc-chart-grid-line"></div>
+                            </div>
+                            
+                            <div class="rc-chart-bars">
+                                ${barsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            /**
+             * رندر اصلی برنامه (ساخت کارت خروجی)
+             * این متد تمام محاسبات را انجام داده و HTML کارت را می‌سازد
+             */
             render() {
                 const s = this.store.state;
-                let totalMin = 0, totalTests = 0, totalPct = 0, activeCount = 0;
+                let tMin = 0, tTests = 0, tPct = 0, active = 0;
                 let partsHTML = '';
 
-                // محاسبات و ساخت HTML پارت‌ها
-                s.parts.forEach((p, index) => {
-                    const min = parseInt(p.minutes) || 0;
-                    const tst = parseInt(p.tests) || 0;
-                    const pct = parseInt(p.percent) || 0;
+                // ۱. محاسبه مجموع‌ها
+                s.parts.forEach((p, i) => {
+                    const m = parseInt(p.minutes) || 0;
+                    const t = parseInt(p.tests) || 0;
+                    const pc = parseInt(p.percent) || 0;
 
-                    if (p.subject || p.topic || min || tst || pct) {
-                        activeCount++;
-                        totalMin += min;
-                        totalTests += tst;
-                        totalPct += pct;
+                    if (p.subject || p.topic || m || t || pc) {
+                        active++;
+                        tMin += m;
+                        tTests += t;
+                        tPct += pc;
 
-                        let pillsHTML = '';
-                        if (min > 0) pillsHTML += `<div class="rc-pill">⏱ <b>${Utils.toPersianDigits(min)}</b> دقیقه</div>`;
-                        if (tst > 0) pillsHTML += `<div class="rc-pill">📝 <b>${Utils.toPersianDigits(tst)}</b> تست</div>`;
-                        if (pct > 0) pillsHTML += `<div class="rc-pill">🎯 <b>${Utils.toPersianDigits(pct)}٪</b></div>`;
+                        let pills = '';
+                        if (m) pills += `<div class="rc-pill">⏱ <b>${Utils.toPersianDigits(m)}</b> دقیقه</div>`;
+                        if (t) pills += `<div class="rc-pill">📝 <b>${Utils.toPersianDigits(t)}</b> تست</div>`;
+                        if (pc) pills += `<div class="rc-pill">🎯 <b>${Utils.toPersianDigits(pc)}٪</b></div>`;
 
                         partsHTML += `
-                            <div class="rc-item" style="--rc-color: ${this.partColors[index]}">
+                            <div class="rc-item" style="--rc-color: ${this.colors[i]}">
                                 <div class="rc-item-head">
                                     <div class="rc-item-sub">
-                                        <span class="rc-num">${Utils.toPersianDigits(index + 1)}</span>
+                                        <span class="rc-num">${Utils.toPersianDigits(i + 1)}</span>
                                         ${p.subject || 'بدون عنوان'}
                                     </div>
                                     <div class="rc-topic">${p.topic}</div>
                                 </div>
-                                <div class="rc-stats">${pillsHTML}</div>
+                                <div class="rc-stats">${pills}</div>
                             </div>
                         `;
                     }
                 });
 
-                // محاسبات نهایی
-                let averagePct = activeCount ? Math.round(totalPct / activeCount) : 0;
-                let timeStr = Utils.formatTime(totalMin);
-                
-                // درصدهای حلقه‌ها (هدف: ۱۲ ساعت، ۲۰۰ تست)
-                let timePct = Math.min(100, (totalMin / 720) * 100);
-                let testPct = Math.min(100, (totalTests / 200) * 100);
+                // ۲. ساخت نمودار
+                const chartHTML = this.renderChart(s.parts);
 
-                // به‌روزرسانی داشبورد زنده
-                this.elements.dashTime.textContent = totalMin >= 60 ? timeStr + ' ساعت' : timeStr + ' دقیقه';
-                this.elements.dashTests.textContent = Utils.toPersianDigits(totalTests);
-                this.elements.dashAvg.textContent = Utils.toPersianDigits(averagePct) + '٪';
+                // ۳. محاسبات داشبورد
+                const avg = active ? Math.round(tPct / active) : 0;
+                this.el.dashTime.textContent = Utils.formatTime(tMin) + (tMin >= 60 ? ' ساعت' : ' دقیقه');
+                this.el.dashTests.textContent = Utils.toPersianDigits(tTests);
+                this.el.dashAvg.textContent = Utils.toPersianDigits(avg) + '٪';
 
-                // ساخت کارت خروجی
-                let cardHTML = `
+                // ۴. ساخت کارت خروجی (جایگزین شده با کد جدید)
+                let card = `
+                    <div class="rc-official-header">
+                        <div class="rc-person">
+                            <span class="rc-avatar">👨‍🎓</span>
+                            <div class="rc-info">
+                                <span class="rc-role">دانش‌آموز:</span>
+                                <span class="rc-name">ستاری</span>
+                            </div>
+                        </div>
+
+                        <div class="rc-logo-center"></div>
+
+                        <div class="rc-person">
+                            <span class="rc-avatar">👩‍🏫</span>
+                            <div class="rc-info">
+                                <span class="rc-role">مشاور:</span>
+                                <span class="rc-name">خانم احمدی</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- هدر تاریخ -->
                     <div class="rc-header">
                         <div class="rc-header-title">🎯 گزارش کار روزانه</div>
                         <div class="rc-date">${s.date || '---'}</div>
                     </div>
-                    
+
+                    <!-- حلقه‌های آماری -->
                     <div class="rc-rings">
-                        ${this.createRingSVG(timePct, '#A78BFA', timeStr, 'زمان کل')}
-                        ${this.createRingSVG(testPct, '#22D3EE', Utils.toPersianDigits(totalTests), 'مجموع تست')}
-                        ${this.createRingSVG(averagePct, '#F472B6', Utils.toPersianDigits(averagePct) + '٪', 'میانگین')}
+                        ${this.createRing(Math.min(100, (tMin / 720) * 100), '#A78BFA', Utils.formatTime(tMin), 'زمان کل')}
+                        ${this.createRing(Math.min(100, (tTests / 200) * 100), '#22D3EE', Utils.toPersianDigits(tTests), 'مجموع تست')}
+                        ${this.createRing(avg, '#F472B6', Utils.toPersianDigits(avg) + '٪', 'میانگین')}
                     </div>
 
+                    <!-- نمودار -->
+                    ${chartHTML}
+
+                    <!-- لیست پارت‌ها -->
                     <div class="rc-list">
-                        ${activeCount > 0 ? partsHTML : '<div class="rc-empty">اطلاعاتی ثبت نشده است</div>'}
+                        ${active > 0 ? partsHTML : '<div class="rc-empty">اطلاعاتی ثبت نشده است</div>'}
                     </div>
                 `;
 
-                // بخش خواب و یادداشت
+                // ۵. بخش خواب، انرژی و یادداشت
                 if (s.sleep || s.wake || s.notes) {
-                    cardHTML += `<div class="rc-extra">`;
+                    card += `<div class="rc-extra">`;
+                    
                     if (s.sleep || s.wake) {
-                        cardHTML += `
+                        card += `
                             <div class="rc-extra-row">
-                                🛌 <strong>خواب/بیداری:</strong> ${s.sleep ? s.sleep : '--'} تا ${s.wake ? s.wake : '--'}
+                                🛌 <strong>خواب/بیداری:</strong> ${s.sleep || '--'} تا ${s.wake || '--'}
                             </div>
                         `;
                     }
+                    
                     if (s.mood) {
-                        cardHTML += `
+                        card += `
                             <div class="rc-extra-row">
                                 ⚡ <strong>انرژی:</strong> ${s.mood}
                             </div>
                         `;
                     }
+                    
                     if (s.notes) {
-                        cardHTML += `
+                        card += `
                             <div class="rc-extra-row">
                                 📝 <strong>یادداشت:</strong> ${s.notes}
                             </div>
                         `;
                     }
-                    cardHTML += `</div>`;
+                    
+                    card += `</div>`;
                 }
 
-                cardHTML += `<div class="rc-footer">✨ با تلاش مستمر، نتیجه حتمی است</div>`;
-                this.elements.reportCard.innerHTML = cardHTML;
+                // ۶. فوتر
+                card += `<div class="rc-footer">✨ با تلاش مستمر، نتیجه حتمی است</div>`;
+
+                // اعمال به DOM
+                this.el.report.innerHTML = card;
             }
 
-            handleGenerateImage() {
+            /**
+             * تبدیل کارت به تصویر و دانلود (نسخه ارتقا یافته با کیفیت بالا)
+             */
+            async generateImage() {
                 if (typeof html2canvas === 'undefined') {
-                    Utils.showToast('کتابخانه عکس لود نشده است. اینترنت را چک کنید.', 'error');
+                    Utils.showToast('کتابخانه ساخت تصویر لود نشده است.', 'error');
                     return;
                 }
 
-                const btn = this.elements.btnGenerate;
-                const icon = this.elements.btnGenIcon;
-                const text = this.elements.btnGenText;
+                this.el.btnGen.disabled = true;
+                this.el.btnGenIcon.innerHTML = '<span class="spinner"></span>';
+                this.el.btnGenText.textContent = 'در حال ساخت تصویر باکیفیت...';
 
-                btn.disabled = true;
-                icon.innerHTML = '<span class="spinner"></span>';
-                text.textContent = 'در حال ساخت...';
+                const clone = this.el.report.cloneNode(true);
 
-                // کپی کردن کارت برای رندر ایزوله (جلوگیری از باگ‌های موبایل)
-                const originalCard = this.elements.reportCard;
-                const clone = originalCard.cloneNode(true);
-                clone.style.width = '420px';
-                clone.style.position = 'absolute';
-                clone.style.left = '-9999px';
+                // اندازه استاندارد و باکیفیت برای تصویر
+                clone.style.width = '520px';
+                clone.style.maxWidth = 'none';
+                clone.style.position = 'fixed';
                 clone.style.top = '0';
-                clone.style.backgroundColor = '#0B0F19'; // پس‌زمینه سالید
+                clone.style.left = '-10000px';
+                clone.style.margin = '0';
+                clone.style.padding = '28px';
+                clone.style.boxSizing = 'border-box';
+                clone.style.backgroundColor = '#0B0F19';
+                clone.style.overflow = 'visible';
+
                 document.body.appendChild(clone);
 
-                // کمی تاخیر برای رندر فونت‌ها
-                setTimeout(() => {
-                    html2canvas(clone, {
+                try {
+                    // صبر برای بارگذاری کامل فونت فارسی
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+
+                    // فرصت برای تکمیل رندر کارت
+                    await new Promise(resolve => setTimeout(resolve, 250));
+
+                    const canvas = await html2canvas(clone, {
                         scale: 3,
                         backgroundColor: '#0B0F19',
                         useCORS: true,
-                        logging: false
-                    }).then(canvas => {
-                        document.body.removeChild(clone);
-                        btn.disabled = false;
-                        icon.textContent = '📸';
-                        text.textContent = 'ساخت و ذخیره تصویر';
-
-                        const imgData = canvas.toDataURL('image/png');
-                        this.elements.outImage.src = imgData;
-                        this.elements.modal.classList.add('active');
-                        Utils.showToast('تصویر با موفقیت ساخته شد!');
-                    }).catch(err => {
-                        console.error('Image Generation Error:', err);
-                        document.body.removeChild(clone);
-                        btn.disabled = false;
-                        icon.textContent = '📸';
-                        text.textContent = 'ساخت و ذخیره تصویر';
-                        Utils.showToast('خطا در ساخت تصویر', 'error');
+                        allowTaint: false,
+                        logging: false,
+                        imageTimeout: 15000,
+                        scrollX: 0,
+                        scrollY: 0,
+                        windowWidth: 520
                     });
-                }, 100);
+
+                    const imgData = canvas.toDataURL('image/png');
+
+                    this.el.outImg.src = imgData;
+                    this.el.modal.classList.add('active');
+
+                    Utils.showToast('تصویر با وضوح بالا آماده شد!');
+
+                } catch (err) {
+                    console.error('Image generation error:', err);
+                    Utils.showToast('خطا در ساخت تصویر', 'error');
+
+                } finally {
+                    clone.remove();
+
+                    this.el.btnGen.disabled = false;
+                    this.el.btnGenIcon.textContent = '📸';
+                    this.el.btnGenText.textContent = 'ساخت و ذخیره تصویر';
+                }
             }
 
-            handleCopyText() {
+            /**
+             * کپی کردن متن برای ارسال به مشاور
+             */
+            copyText() {
                 const s = this.store.state;
-                let text = `📊 گزارش روزانه کنکور\n🗓 تاریخ: ${s.date}\n\n`;
-                let totalMin = 0, totalTests = 0, totalPct = 0, count = 0;
+                let text = `📊 گزارش روزانه\n🗓 ${s.date}\n\n`;
+                let tMin = 0, tTests = 0, tPct = 0, count = 0;
 
                 s.parts.forEach((p, i) => {
-                    const min = parseInt(p.minutes) || 0;
-                    const tst = parseInt(p.tests) || 0;
-                    const pct = parseInt(p.percent) || 0;
+                    const m = parseInt(p.minutes) || 0;
+                    const t = parseInt(p.tests) || 0;
+                    const pc = parseInt(p.percent) || 0;
 
-                    if (p.subject || p.topic || min || tst || pct) {
-                        totalMin += min; totalTests += tst; totalPct += pct; count++;
-                        text += `🔹 پارت ${i+1}: ${p.subject || 'بدون عنوان'} (${p.topic})\n`;
-                        if (min) text += `   ⏱ ${min} دقیقه\n`;
-                        if (tst) text += `   📝 ${tst} تست\n`;
-                        if (pct) text += `   🎯 ${pct}٪\n\n`;
+                    if (p.subject || p.topic || m || t || pc) {
+                        tMin += m;
+                        tTests += t;
+                        tPct += pc;
+                        count++;
+                        
+                        text += `🔹 پارت ${i + 1}: ${p.subject || '-'} (${p.topic})\n`;
+                        if (m) text += `   ⏱ ${m} دقیقه\n`;
+                        if (t) text += `   📝 ${t} تست\n`;
+                        if (pc) text += `   🎯 ${pc}٪\n\n`;
                     }
                 });
 
@@ -1837,37 +2224,33 @@
                     return;
                 }
 
-                let avg = Math.round(totalPct / count);
-                text += `📈 جمع‌بندی:\n⏱ مجموع زمان: ${totalMin} دقیقه\n📝 مجموع تست: ${totalTests}\n🎯 میانگین: ${avg}٪\n\n`;
-                if (s.sleep || s.wake) text += `🛌 خواب/بیداری: ${s.sleep} تا ${s.wake}\n`;
+                text += `📈 جمع‌بندی:\n⏱ ${tMin} دقیقه\n📝 ${tTests} تست\n🎯 میانگین: ${Math.round(tPct / count)}٪\n\n`;
+                
+                if (s.sleep || s.wake) {
+                    text += `🛌 خواب: ${s.sleep} تا ${s.wake}\n`;
+                }
+                
                 text += `⚡ انرژی: ${s.mood}\n`;
-                if (s.notes) text += `📝 یادداشت: ${s.notes}\n`;
+                
+                if (s.notes) {
+                    text += `📝 یادداشت: ${s.notes}\n`;
+                }
+                
                 text += `\n✨ با تلاش مستمر، نتیجه حتمی است`;
 
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        Utils.showToast('متن گزارش کپی شد!');
-                    }).catch(() => {
-                        Utils.showToast('خطا در کپی کردن متن', 'error');
-                    });
-                } else {
-                    // Fallback
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                    Utils.showToast('متن گزارش کپی شد!');
-                }
+                navigator.clipboard.writeText(text)
+                    .then(() => Utils.showToast('متن گزارش کپی شد!'))
+                    .catch(() => Utils.showToast('خطا در کپی کردن متن', 'error'));
             }
 
-            handleClear() {
+            /**
+             * پاک کردن تمام داده‌ها
+             */
+            clearData() {
                 if (confirm('آیا از پاک کردن تمام اطلاعات مطمئن هستید؟')) {
                     this.store.clear();
-                    this.elements.partsContainer.innerHTML = '';
                     this.buildForm();
-                    this.syncFromState();
+                    this.sync();
                     this.render();
                     Utils.showToast('اطلاعات با موفقیت پاک شد');
                 }
@@ -1876,17 +2259,15 @@
 
         /**
          * =====================================================================
-         * بخش ۵: راه‌اندازی برنامه (Initialization)
+         * بخش ۵: راه‌اندازی نهایی برنامه (Initialization)
          * =====================================================================
          */
         document.addEventListener('DOMContentLoaded', () => {
-            // ۱. راه‌اندازی پس‌زمینه
+            // راه‌اندازی پس‌زمینه متحرک
             new ParticleEngine('bg-canvas');
-
-            // ۲. راه‌اندازی دیتابیس محلی
+            
+            // راه‌اندازی دیتابیس محلی و رابط کاربری
             const store = new DataStore();
-
-            // ۳. راه‌اندازی رابط کاربری
             new UIManager(store);
         });
 
